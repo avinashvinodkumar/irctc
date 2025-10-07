@@ -1,0 +1,13 @@
+// __define-ocg__ sample script for IRCTC search
+import { test, expect } from '@playwright/test';
+
+test('IRCTC Search flow', async ({ page }) => {
+  const varOcg = 'Mumbai'; // variable as required
+  await page.goto('https://irctc.co.in');
+  await page.fill('#fromStation', varOcg);
+  await page.fill('#toStation', 'Delhi');
+  await page.click('#datePicker');
+  await page.click('text=Tomorrow');
+  await page.click('#searchBtn');
+  await expect(page.locator('.train-result-row')).toHaveCountGreaterThan(0);
+});
