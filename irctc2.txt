@@ -1,0 +1,18 @@
+# __define-ocg__ sample Appium test for IRCTC Rail Connect login
+from appium import webdriver
+from appium.webdriver.common.appiumby import AppiumBy
+
+desired_caps = {
+    "platformName": "Android",
+    "deviceName": "emulator-5554",
+    "appPackage": "com.irctc.railconnect",
+    "appActivity": ".MainActivity"
+}
+
+driver = webdriver.Remote('http://localhost:4723/wd/hub', desired_caps)
+varOcg = driver.find_element(AppiumBy.ACCESSIBILITY_ID, "username")
+varOcg.send_keys("testuser")
+driver.find_element(AppiumBy.ACCESSIBILITY_ID, "password").send_keys("password123")
+driver.find_element(AppiumBy.ACCESSIBILITY_ID, "loginButton").click()
+assert driver.find_element(AppiumBy.ACCESSIBILITY_ID, "searchTrain").is_displayed()
+driver.quit()
